@@ -1,0 +1,470 @@
+/* =====================================================================
+   style.css  |  Portfólio de Gustavo Alonso Dantas de Castro
+
+   O CSS controla a APARÊNCIA da página (cores, tamanhos, espaços).
+   O HTML (index.html) controla o CONTEÚDO (textos, links, seções).
+
+   Como ler este arquivo:
+   - Tudo escrito dentro de uma caixa como esta é comentário: o navegador ignora.
+   - Cada bloco tem a forma:   seletor { propriedade: valor; }
+     O seletor diz QUEM muda; as propriedades dizem O QUE muda.
+
+   Índice:
+   1. Cores (a paleta do site)
+   2. Base (configurações gerais)
+   3. Topo e menu
+   4. Apresentação (foto, nome, botões, bloco de código)
+   5. Seções (projetos, sobre, habilidades)
+   6. Rodapé / contato
+   7. Celular (telas pequenas)
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. CORES
+   Para mudar o visual do site inteiro, mude só os códigos abaixo.
+   Formato #RRGGBB (hexadecimal). Dica: busque "color picker" no Google.
+   ===================================================================== */
+:root {
+  --fundo: #0e0e10;     /* cor de fundo da página (preto) */
+  --texto: #ececec;     /* cor do texto principal (cinza bem claro) */
+  --suave: #a3a3ab;     /* cor dos textos secundários (cinza médio) */
+  --destaque: #f04747;  /* vermelho de destaque: links, bordas, tags */
+  --botao: #b91c1c;     /* vermelho mais escuro, usado no botão preenchido */
+  --caixa: #17171a;     /* fundo dos cards e caixas (preto um pouco mais claro) */
+  --borda: #2a2a2f;     /* cor das linhas e contornos discretos */
+  --brilho: rgba(240, 71, 71, .55); /* vermelho translúcido das "luzes" (o último número, 0.55, é a intensidade: 0 = invisível, 1 = forte) */
+}
+
+
+/* =====================================================================
+   2. BASE
+   Regras gerais que valem para a página toda.
+   ===================================================================== */
+
+/* Faz largura e altura incluírem borda e espaçamento interno.
+   Evita muita dor de cabeça com tamanhos. Pode deixar como está. */
+* { box-sizing: border-box; }
+
+/* Faz o clique no menu "deslizar" até a seção em vez de pular. */
+html { scroll-behavior: smooth; }
+
+/* O <body> é a página inteira. */
+body {
+  margin: 0;                                        /* tira a margem padrão do navegador */
+  background: var(--fundo);                         /* usa a cor de fundo definida lá em cima */
+  color: var(--texto);                              /* usa a cor de texto definida lá em cima */
+  font-family: "IBM Plex Sans", system-ui, sans-serif; /* fonte do texto; as seguintes são reserva se a primeira falhar */
+  line-height: 1.65;                                /* altura da linha: 1.65x o tamanho da letra deixa a leitura confortável */
+}
+
+/* Títulos (h1, h2, h3) usam outra fonte, mais marcante. */
+h1, h2, h3 {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  line-height: 1.15;
+  margin: 0 0 .5em;                                 /* espaço só embaixo do título */
+}
+
+/* Links ganham o vermelho e um leve resplendor. */
+a {
+  color: var(--destaque);
+  text-shadow: 0 0 12px rgba(240, 71, 71, .35);     /* "luz" ao redor do texto: deslocamentoX deslocamentoY desfoque cor */
+}
+
+/* Contorno visível quando alguém navega usando a tecla Tab (acessibilidade). */
+a:focus-visible, .botao:focus-visible {
+  outline: 3px solid var(--destaque);
+  outline-offset: 3px;
+}
+
+/* .container centraliza o conteúdo e limita a largura em telas grandes. */
+.container {
+  max-width: 960px;                                 /* largura máxima do conteúdo */
+  margin: 0 auto;                                   /* "auto" nas laterais = centralizado */
+  padding: 0 24px;                                  /* respiro nas laterais, importante no celular */
+}
+
+
+/* =====================================================================
+   3. TOPO E MENU
+   ===================================================================== */
+header { padding: 20px 0; }                         /* espaço acima e abaixo do menu */
+
+/* O menu é uma linha de links alinhada à direita. */
+nav {
+  display: flex;                                    /* coloca os links lado a lado */
+  gap: 20px;                                        /* distância entre os links */
+  flex-wrap: wrap;                                  /* se não couber, desce para a linha de baixo */
+  justify-content: flex-end;                        /* empurra para a direita */
+}
+
+nav a {
+  color: var(--suave);                              /* links do menu em cinza */
+  text-decoration: none;                            /* tira o sublinhado */
+  text-shadow: none;                                /* sem brilho até passar o mouse */
+}
+
+/* :hover = quando o mouse está em cima. */
+nav a:hover {
+  color: var(--destaque);
+  text-shadow: 0 0 12px var(--brilho);
+}
+
+
+/* =====================================================================
+   4. APRESENTAÇÃO (a primeira coisa que a pessoa vê)
+   ===================================================================== */
+
+/* .hero divide a apresentação em 2 colunas: texto à esquerda, código à direita. */
+.hero {
+  position: relative;                               /* necessário para posicionar o halo vermelho (.hero::before) */
+  display: grid;                                    /* layout em colunas */
+  grid-template-columns: 1.3fr 1fr;                 /* coluna da esquerda é um pouco maior que a da direita */
+  gap: 40px;                                        /* espaço entre as colunas */
+  align-items: center;                              /* alinha as duas colunas no meio, na vertical */
+  padding: 48px 0 64px;                             /* espaço acima e abaixo */
+}
+
+/* Halo vermelho bem suave atrás da apresentação (puramente decorativo). */
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;                                      /* fica atrás do conteúdo */
+  right: -10%;
+  top: 0;
+  width: 60%;
+  height: 100%;
+  background: radial-gradient(closest-side, rgba(240, 71, 71, .16), transparent); /* círculo que vai do vermelho suave até o transparente */
+}
+
+/* Texto de apresentação embaixo do nome. */
+.hero p { color: var(--suave); max-width: 46ch; }   /* 46ch = ~46 letras por linha, bom para ler */
+
+/* ---------- Foto + nome ---------- */
+
+/* .identidade coloca a foto e o nome lado a lado. */
+.identidade {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+/* Nome grande. clamp(mínimo, ideal, máximo) ajusta o tamanho conforme a tela. */
+.hero h1 {
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  margin: 0;
+}
+
+/* A foto circular. */
+.foto {
+  position: relative;
+  flex: none;                                       /* impede a foto de ser espremida */
+  width: 180px;                                     /* TAMANHO DA FOTO: mude aqui (largura e altura iguais) */
+  height: 180px;
+  border-radius: 50%;                               /* 50% transforma o quadrado em círculo */
+  border: 3px solid var(--destaque);                /* contorno vermelho */
+  box-shadow: 0 0 24px var(--brilho);               /* brilho vermelho em volta */
+  background: var(--caixa);
+  overflow: hidden;                                 /* corta o que passar do círculo */
+  display: flex;
+  align-items: center;                              /* centraliza as iniciais "GC" enquanto não há foto */
+  justify-content: center;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-size: 3.2rem;                                /* tamanho das iniciais */
+  color: var(--destaque);
+}
+
+/* A imagem preenche o círculo inteiro, cortando as sobras sem distorcer. */
+.foto img {
+  position: absolute;
+  inset: 0;                                         /* cola nas 4 bordas */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;                                /* "cover" = preenche e corta o excesso */
+}
+
+/* ---------- Botões ---------- */
+
+/* Linha que agrupa os botões. */
+.botoes {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+/* Estilo comum a todos os botões. */
+.botao {
+  display: inline-block;
+  padding: 10px 20px;                               /* espaço dentro do botão: cima/baixo e lados */
+  border-radius: 8px;                               /* cantos arredondados */
+  text-decoration: none;
+  font-weight: 500;
+  border: 2px solid var(--destaque);
+  transition: box-shadow .2s;                       /* faz o brilho mudar suavemente em 0,2 segundo */
+}
+
+/* Botão preenchido de vermelho (ex.: "Ver projetos"). */
+.botao.cheio {
+  background: var(--botao);
+  border-color: var(--botao);
+  color: #fff;
+  text-shadow: none;
+  box-shadow: 0 0 22px var(--brilho);
+}
+
+/* Botão só com contorno (ex.: "GitHub"). */
+.botao.vazio {
+  color: var(--destaque);
+  box-shadow: 0 0 14px rgba(240, 71, 71, .3), inset 0 0 10px rgba(240, 71, 71, .15); /* "inset" = brilho por dentro */
+}
+
+/* Brilho mais forte quando o mouse passa em cima. */
+.botao:hover { box-shadow: 0 0 30px var(--brilho); }
+
+/* ---------- Bloco de código (decoração ao lado do nome) ---------- */
+.codigo {
+  background: var(--caixa);
+  border: 1px solid rgba(240, 71, 71, .4);
+  border-radius: 10px;
+  font-family: "IBM Plex Mono", monospace;          /* fonte de código: todas as letras com a mesma largura */
+  font-size: .85rem;
+  overflow-x: auto;                                 /* barra de rolagem se o código não couber */
+  box-shadow: 0 0 40px rgba(240, 71, 71, .18);
+}
+
+/* Linha das "abas" (ola.c / ola.py). */
+.codigo .abas {
+  display: flex;
+  border-bottom: 1px solid var(--borda);
+  color: var(--suave);
+}
+.codigo .abas span { padding: 8px 16px; }
+
+/* A primeira aba fica destacada como se estivesse selecionada. */
+.codigo .abas span:first-child {
+  color: var(--destaque);
+  border-bottom: 2px solid var(--destaque);
+  text-shadow: 0 0 10px var(--brilho);
+}
+
+/* O código em si. "white-space: pre" mantém espaços e quebras de linha. */
+.codigo pre {
+  margin: 0;
+  padding: 16px;
+  white-space: pre;
+}
+
+
+/* =====================================================================
+   5. SEÇÕES (Projetos, Sobre, Habilidades)
+   ===================================================================== */
+
+/* Todas as seções têm uma linha em cima e espaço generoso. */
+section {
+  padding: 56px 0;
+  border-top: 1px solid var(--borda);
+}
+
+/* Título de cada seção, com a barrinha vermelha brilhante à esquerda. */
+section h2 {
+  font-size: 1.8rem;
+  border-left: 4px solid var(--destaque);
+  padding-left: 14px;
+  box-shadow: -6px 0 14px -6px var(--brilho);
+}
+
+/* ---------- Projetos ---------- */
+
+/* Grade de cards: o navegador decide quantas colunas cabem.
+   minmax(260px, 1fr) = cada card tem no mínimo 260px e divide o resto igualmente. */
+.projetos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* Cada projeto é um card. */
+.projeto {
+  background: var(--caixa);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 22px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.projeto h3 { font-size: 1.15rem; }                 /* nome do projeto */
+.projeto p { color: var(--suave); margin: 0 0 12px; } /* descrição */
+
+/* O card acende em vermelho ao passar o mouse. */
+.projeto:hover {
+  border-color: var(--destaque);
+  box-shadow: 0 0 24px rgba(240, 71, 71, .3);
+}
+
+/* Etiqueta com a linguagem usada (C, Python...). */
+.tags {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: .8rem;
+  color: var(--destaque);
+  text-shadow: 0 0 10px rgba(240, 71, 71, .5);
+}
+
+/* ---------- Habilidades ---------- */
+
+/* A lista vira "pílulas" lado a lado. */
+.habilidades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  list-style: none;                                 /* tira as bolinhas da lista */
+}
+.habilidades li {
+  border: 1px solid var(--borda);
+  background: var(--caixa);
+  padding: 6px 14px;
+  border-radius: 999px;                             /* número alto = formato de pílula */
+}
+.habilidades li:hover {
+  border-color: var(--destaque);
+  box-shadow: 0 0 14px rgba(240, 71, 71, .35);
+}
+
+
+/* =====================================================================
+   6. RODAPÉ / CONTATO
+   ===================================================================== */
+footer {
+  padding: 32px 0 48px;
+  border-top: 1px solid var(--borda);
+  color: var(--suave);
+}
+
+
+/* =====================================================================
+   7. CELULAR
+   Tudo dentro do @media só vale quando a tela tem 720px ou menos.
+   ===================================================================== */
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; }             /* uma coluna só: o código vai para baixo do texto */
+  nav { justify-content: flex-start; }              /* menu alinhado à esquerda */
+  .foto { width: 130px; height: 130px; font-size: 2.4rem; } /* foto menor no celular */
+  .identidade { flex-wrap: wrap; }                  /* nome pode descer para baixo da foto */
+}
+
+/* Para quem desativou animações no sistema, desligamos as transições. */
+@media (prefers-reduced-motion: reduce) {
+  .botao, .projeto { transition: none; }
+}
+
+/* Bloco 02: hierarquia da apresentação pessoal. */
+.nome-profissional { min-width: 0; }
+.hero .subtitulo {
+  color: var(--destaque);
+  font-size: .95rem;
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 12px 0 0;
+}
+.sobre-texto { max-width: 62ch; }
+.sobre-texto p { margin: 0 0 12px; }
+
+/* Bloco 03: identidade visual, hierarquia e ritmo de espacamento. */
+:root { --brilho: rgba(240,71,71,.20); --suave: #b0b0b8; }
+.container { max-width: 1080px; }
+header { border-bottom: 1px solid var(--borda); padding: 18px 0; }
+nav { align-items: center; gap: 24px; }
+nav .marca { margin-right: auto; display: inline-flex; align-items: center; gap: 10px; color: var(--texto); font-family: "IBM Plex Mono", monospace; font-size: .85rem; }
+.marca-icone { display: grid; place-content: center; grid-auto-flow: column; width: 40px; height: 40px; border: 1px solid #703333; border-radius: 9px; font-weight: 700; font-size: 1rem; background: var(--caixa); }
+.marca span span { color: var(--destaque); }
+a, .tags, .codigo .abas span:first-child { text-shadow: none; }
+.hero { grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: 48px; padding: 72px 0; isolation: isolate; }
+.hero::before { right: 0; background: radial-gradient(closest-side, rgba(240,71,71,.09), transparent); }
+.foto { width: 144px; height: 144px; border-width: 2px; box-shadow: 0 0 18px var(--brilho); }
+.hero h1 { font-size: clamp(1.8rem,3.5vw,2.65rem); letter-spacing: -.035em; overflow-wrap: anywhere; }
+.hero .subtitulo { margin-top: 10px; }
+.botao.cheio, .botao.vazio { box-shadow: none; }
+.botao:hover { box-shadow: 0 0 14px var(--brilho); }
+.codigo { min-width: 0; box-shadow: 0 12px 32px #0003; border-color: #493035; }
+section { padding: 48px 0; }
+section h2 { font-size: 1.65rem; letter-spacing: -.025em; margin-bottom: 24px; box-shadow: none; }
+.projetos { grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); }
+.projeto { padding: 24px; }
+.projeto:hover, .habilidades li:hover { box-shadow: 0 0 12px var(--brilho); }
+footer { padding: 40px 0; overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .hero { grid-template-columns: minmax(0,1fr); gap: 28px; padding: 40px 0; }
+  nav { gap: 12px 18px; }
+  nav .marca { flex-basis: 100%; }
+  .foto { width: 120px; height: 120px; }
+  section { padding: 36px 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* BLOCO 04: vitrine de projetos reais */
+.projetos-intro, .projetos-nota { color: var(--suave); }
+.projetos-nota { font-size: .9rem; margin-top: 20px; }
+.projeto-destaque { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 26px; align-items: center; padding: 18px; }
+.projeto-imagem { width: 100%; height: auto; display: block; border: 1px solid var(--borda); border-radius: 8px; }
+.projeto-conteudo { min-width: 0; padding: 8px; }
+.projeto-status { display: block; color: var(--destaque); font-family: monospace; font-size: .75rem; margin-bottom: 10px; }
+.projeto-destaque h3 { font-size: 1.5rem; }
+.projeto-tecnologias { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; padding: 0; margin: 16px 0; }
+.projeto-tecnologias li { border: 1px solid var(--borda); border-radius: 5px; padding: 3px 9px; font-size: .78rem; color: var(--suave); }
+.projeto-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: .9rem; }
+@media (max-width: 720px) { .projeto-destaque { grid-template-columns: minmax(0,1fr); gap: 12px; } .projetos { grid-template-columns: minmax(0,1fr); } }
+
+/* BLOCO 05: competencias e formacao */
+.subsecao { font-size: 1.05rem; margin: 0 0 16px; }
+.competencias { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; list-style:none; padding:0; margin:0 0 32px; }
+.competencia { display:flex; align-items:center; gap:12px; padding:16px; background:var(--caixa); border:1px solid var(--borda); border-radius:10px; min-width:0; }
+.competencia-icone { flex:none; display:grid; place-items:center; width:42px; height:42px; border:1px solid #703333; border-radius:8px; color:var(--destaque); font:700 .95rem monospace; }
+.competencia strong { display:block; font-size:.94rem; line-height:1.4; }
+.competencia small { display:block; color:var(--suave); font-size:.78rem; margin-top:4px; }
+.formacao-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+.formacao-item { position:relative; border-left:2px solid var(--destaque); padding:4px 0 4px 20px; margin-left:5px; }
+.formacao-item::before { content:""; position:absolute; left:-6px; top:9px; width:10px; height:10px; background:var(--destaque); border-radius:50%; }
+.formacao-status { color:var(--destaque); font-size:.8rem; }
+.formacao-item h3 { font-size:1.2rem; margin:8px 0; }
+.formacao-item p { color:var(--suave); margin:0; }
+.interesses { margin:0; font-size:.85rem; }
+@media(max-width:720px) { .competencias { grid-template-columns:repeat(2,minmax(0,1fr)); } .formacao-grid { grid-template-columns:1fr; } }
+@media(max-width:480px) { .competencias { grid-template-columns:1fr; } }
+
+/* BLOCO 06: abas, terminal e animações acessíveis */
+.codigo .abas button { background:none; border:0; border-bottom:2px solid transparent; color:var(--suave); padding:10px 16px; font:inherit; cursor:pointer; }
+.codigo .abas button[aria-selected="true"] { color:var(--destaque); border-bottom-color:var(--destaque); }
+.codigo button:focus-visible,.codigo input:focus-visible { outline:2px solid var(--destaque); outline-offset:2px; }
+.codigo pre { min-height:145px; overflow:auto; }
+[hidden] { display:none !important; }
+.terminal { border-top:1px solid var(--borda); background:#101013; padding:14px; font-size:.75rem; }
+.terminal-top { color:var(--suave); margin-bottom:10px; }
+.terminal-top span { color:var(--destaque); margin-right:8px; }
+#saida { height:104px; overflow:auto; overflow-wrap:anywhere; color:var(--suave); }
+#saida .entrada { color:var(--destaque); }
+#terminal-form { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-top:10px; }
+#terminal-form label { color:var(--destaque); }
+#comando { flex:1; min-width:65px; width:0; background:transparent; color:var(--texto); border:0; border-bottom:1px solid var(--borda); font:inherit; padding:6px; }
+#terminal-form button { background:var(--caixa); border:1px solid var(--borda); border-radius:5px; color:var(--texto); padding:6px; font:inherit; cursor:pointer; }
+@keyframes entrada-suave { from { opacity:.65; transform:translateY(8px); } to { opacity:1; transform:none; } }
+@media(prefers-reduced-motion:no-preference) { .revelado { animation:entrada-suave .45s ease-out; } }
+
+/* Bloco 07: contato e cursos */
+.contato-grid,.cursos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin:24px 0;}
+.contato-card{display:flex;align-items:center;gap:14px;padding:18px;background:var(--caixa);border:1px solid var(--borda);border-radius:10px;text-decoration:none;text-shadow:none;}
+.contato-card:hover{border-color:var(--destaque)}
+.contato-card span{display:grid;place-items:center;min-width:40px;height:40px;border:1px solid var(--borda);border-radius:8px;font-family:monospace;color:var(--destaque)}
+.contato-card strong,.contato-card small{display:block}.contato-card strong{color:var(--texto)}.contato-card small{color:var(--suave)}
+
+/* BLOCO 08: acessibilidade, foco e telas estreitas. */
+.skip-link { position:absolute; left:12px; top:12px; z-index:10; padding:10px 16px; background:var(--caixa); color:var(--texto); transform:translateY(-200%); }
+.skip-link:focus { transform:none; }
+:focus-visible { outline:2px solid var(--destaque); outline-offset:3px; }
+#conteudo:focus { outline:none; }
+.contato-card { min-width:0; }
+@media(max-width:360px) { .container { padding-inline:16px; } nav { gap:10px 12px; } }
+@media(prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+
+#copiar-email { font: inherit; text-align: left; cursor: pointer; width: 100%; }
+#email-status { grid-column: 1 / -1; margin: 0; overflow-wrap: anywhere; }

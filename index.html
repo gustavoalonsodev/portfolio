@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  index.html  |  Portfólio de Gustavo Alonso Dantas de Castro
+
+  O HTML define o CONTEÚDO da página: textos, links, imagens, seções.
+  A aparência (cores, tamanhos) fica no arquivo style.css.
+
+  Como ler este arquivo:
+  - As "tags" ficam entre < e >. A maioria abre e fecha:
+        <p> texto </p>      (<p> abre, </p> fecha)
+  - Tudo escrito dentro de uma caixa como esta é comentário: o navegador ignora.
+  - Procure por "TROQUE" para achar o que você precisa personalizar.
+
+  Arquivos que precisam ficar JUNTOS na mesma pasta:
+      index.html   (este)
+      style.css    (visual)
+      foto.jpeg     (sua foto)
+  =====================================================================
+-->
+<html lang="pt-BR"> <!-- avisa o navegador que o site está em português do Brasil -->
+
+<head>
+  <!-- O <head> guarda informações "de bastidor". Nada aqui aparece na página. -->
+
+  <meta charset="utf-8"> <!-- permite acentos e ç sem bugar -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfólio de Gustavo Alonso Dantas de Castro, estudante de Ciência da Computação no CEUNSP: projetos, habilidades e contato.">
+  <meta name="theme-color" content="#0e0e10">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gustavo Alonso | Portfólio">
+  <meta property="og:description" content="Ciência da Computação, projetos de software e formação acadêmica."> <!-- faz o site se ajustar ao celular -->
+
+  <!-- Título que aparece na aba do navegador e no Google. -->
+  <title>Gustavo Alonso Dantas de Castro | Portfólio</title> <!-- TROQUE se quiser outro título -->
+
+  <!-- Carrega as fontes (Bricolage Grotesque, IBM Plex) do Google Fonts. Precisa de internet. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+
+  <!-- Liga este HTML ao arquivo de visual. Se o nome do arquivo mudar, mude aqui também. -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+
+<body id="topo">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <!-- O <body id="topo">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a> é tudo o que aparece na página. -->
+
+
+  <!-- ============================ TOPO / MENU ============================ -->
+  <header>
+    <div class="container">
+      <nav aria-label="Navegação principal">
+        <a class="marca" href="#inicio" aria-label="Início"><span class="marca-icone">GA<span>.</span></span><span class="marca-texto">portfolio<span>.dev</span></span></a>
+        <!-- Cada link rola até a seção cujo id é igual ao texto depois do #. -->
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- O <main> guarda o conteúdo principal da página. -->
+  <main class="container" id="conteudo" tabindex="-1">
+
+
+    <!-- ========================== APRESENTAÇÃO ========================== -->
+    <div class="hero" id="inicio">
+
+      <!-- Coluna da esquerda: foto, nome, texto e botões. -->
+      <div>
+
+        <div class="identidade">
+          <!-- FOTO: salve sua foto como foto.jpeg na mesma pasta deste arquivo.
+               O "GA" é o que aparece enquanto você não colocar a foto.
+               O onerror esconde a imagem quebrada se o arquivo não existir. -->
+          <div class="foto">GA<img src="foto.jpeg" width="1086" height="1448" decoding="async" alt="Foto de Gustavo Alonso Dantas de Castro" onerror="this.style.display='none'"></div>
+
+          <!-- <h1> é o título principal da página: o seu nome. -->
+          <div class="nome-profissional">
+            <h1>Gustavo Alonso Dantas de Castro</h1>
+            <!-- Subtítulo profissional: indica a formação atual. -->
+            <p class="subtitulo">Estudante de Ciência da Computação</p>
+          </div>
+        </div>
+
+        <!-- Texto curto de apresentação. TROQUE se quiser reescrever. -->
+        <p>Estudante do 2º semestre no CEUNSP, com foco em desenvolvimento de software e programação em C e Python. Busco consolidar meus conhecimentos por meio de projetos acadêmicos e pessoais.</p>
+
+        <!-- Botões. Os dois primeiros usam classes diferentes (cheio e vazio) definidas no CSS. -->
+        <div class="botoes">
+          <a class="botao cheio" href="#projetos">Ver projetos</a>
+          <a class="botao vazio" href="https://github.com/gustavoalonsodev" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+
+      <!-- Bloco 06: editor com abas e terminal local. -->
+      <div class="codigo">
+        <div class="abas" role="tablist" aria-label="Exemplos de código"><button id="tab-c" role="tab" aria-selected="true" aria-controls="painel-c" type="button">ola.c</button><button id="tab-py" role="tab" aria-selected="false" aria-controls="painel-py" tabindex="-1" type="button">ola.py</button></div>
+        <pre id="painel-c" role="tabpanel" aria-labelledby="tab-c" tabindex="0">#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf("Olá, mundo!\n");
+    return 0;
+}</pre>
+        <pre id="painel-py" role="tabpanel" aria-labelledby="tab-py" tabindex="0" hidden>print("Olá, mundo!")</pre>
+        <div class="terminal">
+          <div class="terminal-top"><span>● ● ●</span> terminal / portfolio</div>
+          <div id="saida" role="log" aria-live="polite" tabindex="0"><div>Bem-vindo! Digite help para começar.</div></div>
+          <form id="terminal-form"><label for="comando">visitor@ga:~$</label><input id="comando" autocomplete="off" spellcheck="false" placeholder="help" aria-label="Comando do terminal"><button type="submit">Executar</button></form>
+          <noscript>Ative JavaScript para usar o terminal.</noscript>
+        </div>
+      </div>
+
+    </div>
+
+
+    <!-- ============================= PROJETOS ============================= -->
+    <!-- O id="projetos" é o "endereço" que o menu usa para rolar até aqui. -->
+    <section id="projetos">
+      <h2>Projetos</h2>
+
+      <p class="projetos-intro">Projetos pessoais e acadêmicos que acompanham minha evolução em tecnologia.</p>
+      <div class="projetos">
+        <!-- Copie este article para adicionar novos projetos reais. -->
+        <article class="projeto projeto-destaque">
+          <img class="projeto-imagem" src="assets/portfolio.webp" width="1440" height="835" loading="lazy" decoding="async" alt="Captura da versão anterior do portfólio pessoal">
+          <div class="projeto-conteudo">
+            <span class="projeto-status">01 / Em desenvolvimento</span>
+            <h3>Portfólio pessoal</h3>
+            <p>Site pessoal para apresentar minha formação, habilidades e projetos. Desenvolvido com HTML, CSS e JavaScript, com layout responsivo, identidade visual própria e navegação por seções.</p>
+            <ul class="projeto-tecnologias" aria-label="Tecnologias utilizadas"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Design responsivo</li></ul>
+            <div class="projeto-acoes"><a class="botao vazio" href="#inicio">Ver o site</a><a href="https://github.com/gustavoalonsodev/portfolio" target="_blank" rel="noopener noreferrer">Ver código</a></div>
+          </div>
+        </article>
+      </div>
+      <p class="projetos-nota">Novos projetos serão adicionados conforme forem desenvolvidos.</p>
+    </section>
+
+
+    <!-- ============================== SOBRE ============================== -->
+    <section id="sobre">
+      <h2>Sobre mim</h2>
+      <!-- A classe sobre-texto limita a largura dos parágrafos para facilitar a leitura. -->
+      <div class="sobre-texto">
+        <p>Natural de São Paulo e residente em Porto Feliz/SP, sou estudante de Ciência da Computação com interesse em desenvolvimento de software, cibersegurança, bancos de dados e desenvolvimento de jogos.</p>
+        <p>Busco aprimorar minhas habilidades técnicas por meio de projetos práticos, explorando novas tecnologias e aprofundando meus conhecimentos em programação orientada a objetos nos próximos semestres.</p>
+      </div>
+    </section>
+
+
+    <!-- =========================== HABILIDADES =========================== -->
+    <section id="habilidades">
+      <h2>Habilidades e formação</h2>
+      <!-- Competências: mantenha os níveis atualizados conforme sua evolução. -->
+      <h3 class="subsecao">Competências técnicas</h3>
+      <ul class="competencias">
+          <li class="competencia"><span class="competencia-icone" aria-hidden="true">C</span><div><strong>C</strong><small>Básico a intermediário</small></div></li>
+          <li class="competencia"><span class="competencia-icone" aria-hidden="true">Py</span><div><strong>Python</strong><small>Básico a intermediário</small></div></li>
+          <li class="competencia"><span class="competencia-icone" aria-hidden="true">{ }</span><div><strong>Lógica de programação</strong><small>Fundamentos</small></div></li>
+          <li class="competencia"><span class="competencia-icone" aria-hidden="true">[]</span><div><strong>Estruturas de dados</strong><small>Básico</small></div></li>
+          <li class="competencia"><span class="competencia-icone" aria-hidden="true">&lt;/&gt;</span><div><strong>HTML e CSS</strong><small>Aprendendo</small></div></li>
+          <li class="competencia"><span class="competencia-icone" aria-hidden="true">Git</span><div><strong>Git e GitHub</strong><small>Aprendendo</small></div></li>
+      </ul>
+      <div class="formacao-grid">
+        <div>
+          <h3 class="subsecao">Formação acadêmica</h3>
+          <article class="formacao-item">
+            <span class="formacao-status">Em andamento · 2º semestre</span>
+            <h3>Ciência da Computação</h3>
+            <p>CEUNSP · previsão de conclusão: 2030</p>
+          </article>
+        </div>
+        <div>
+          <h3 class="subsecao">Áreas de interesse</h3>
+          <ul class="habilidades interesses">
+            <li>Desenvolvimento de software</li><li>Cibersegurança</li><li>Bancos de dados</li><li>Desenvolvimento de jogos</li><li>Programação orientada a objetos</li>
+          </ul>
+        </div>
+      </div>
+      <h3 class="subsecao">Cursos</h3><div class="cursos"><article class="formacao-item"><h3>Jovem Aprendiz</h3><p>SENAI / Porto Feliz S/A · 2025</p><p>Projetos integradores em equipe e apresentações públicas.</p></article><article class="formacao-item"><h3>Informática Básica</h3><p>Instituto Novo Tecnológico</p></article></div>
+    </section>
+
+  </main>
+
+
+  <!-- ============================== CONTATO ============================== -->
+  <footer id="contato">
+    <div class="container">
+      <h2>Contato</h2>
+      <p>Entre em contato ou conheça meu perfil profissional.</p>
+      <div class="contato-grid">
+        <button type="button" class="contato-card" id="copiar-email" data-email="gustavooacastro@gmail.com"><span aria-hidden="true">@</span><div><strong>E-mail</strong><small>Copiar endereço</small></div></button><p id="email-status" role="status" hidden></p>
+        <a class="contato-card" href="https://github.com/gustavoalonsodev" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">&lt;/&gt;</span><div><strong>GitHub</strong><small>Ver perfil</small></div></a>
+        <a class="contato-card" href="https://www.linkedin.com/in/gustavo-alonso-33912136a/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">in</span><div><strong>LinkedIn</strong><small>Conectar</small></div></a>
+      </div>
+      <a class="botao cheio" href="assets/curriculo.pdf" download="Gustavo-Alonso-Curriculo.pdf">Baixar currículo (PDF)</a>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Portfólio | Gustavo Alonso
 
-<!-- Link do site: adicionar aqui quando o endereço público estiver confirmado. -->
+[Acessar o portfólio online](https://gustavoalonsodev.github.io/portfolio/)público estiver confirmado. -->
 
 Meu portfólio como estudante de Ciência da Computação. O site reúne minha formação, habilidades, projetos e currículo.
 

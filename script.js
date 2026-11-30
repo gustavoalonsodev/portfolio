@@ -24,7 +24,7 @@ const respostas = {
   help: 'Comandos: help, about, skills, projects, contact, clear',
   about: 'Estudante de Ciência da Computação — CEUNSP, 2º semestre.',
   skills: 'C, Python, lógica, estruturas de dados, HTML, CSS e Git.',
-  projects: 'Portfólio pessoal — HTML, CSS e JavaScript.',
+  projects: 'Saudosa Maloca Bar: cardápio e cadastro de pedidos em HTML, CSS e JavaScript.',
   contact: 'GitHub: gustavoalonsodev | Consulte a seção Contato.'
 };
 function linha(texto, classe='') {
